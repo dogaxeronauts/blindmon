@@ -1,0 +1,1030 @@
+{
+  "address": "0xFCF57Ffe87a1604A4eC0267BFBdc4E31c8bF1d43",
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableInvalidOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "OwnableUnauthorizedAccount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ReentrancyGuardReentrantCall",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "auctionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "vaultAddress",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "creator",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "startingPrice",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "endTime",
+          "type": "uint256"
+        }
+      ],
+      "name": "AuctionCreated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "auctionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "winner",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "winningBid",
+          "type": "uint256"
+        }
+      ],
+      "name": "AuctionEnded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "auctionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "bidder",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "name": "BidPlaced",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "previousOwner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "OwnershipTransferred",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "auctionId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "winner",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "vaultAddress",
+          "type": "address"
+        }
+      ],
+      "name": "VaultTransferred",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "AUCTION_DURATION",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MIN_BID_INCREMENT",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "auctionBids",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "bidder",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "timestamp",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "auctionCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "name": "auctions",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "auctionId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "vaultAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "creator",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "startingPrice",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "currentBid",
+          "type": "uint256"
+        },
+        {
+          "internalType": "address",
+          "name": "currentBidder",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "startTime",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "endTime",
+          "type": "uint256"
+        },
+        {
+          "internalType": "bool",
+          "name": "ended",
+          "type": "bool"
+        },
+        {
+          "internalType": "bool",
+          "name": "vaultTransferred",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "_vaultAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "_startingPrice",
+          "type": "uint256"
+        }
+      ],
+      "name": "createAuction",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "auctionId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_auctionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "emergencyCancelAuction",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_auctionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "endAuction",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getActiveAuctions",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "auctionId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "vaultAddress",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "startingPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "currentBid",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "currentBidder",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "startTime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "endTime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "ended",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "vaultTransferred",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct VaultAuction.Auction[]",
+          "name": "",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_auctionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getAuction",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "auctionId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "vaultAddress",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "startingPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "currentBid",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "currentBidder",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "startTime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "endTime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "ended",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "vaultTransferred",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct VaultAuction.Auction",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_auctionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getAuctionBids",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "address",
+              "name": "bidder",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "amount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "timestamp",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct VaultAuction.Bid[]",
+          "name": "",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "user",
+          "type": "address"
+        }
+      ],
+      "name": "getUserAuctions",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "auctionId",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "vaultAddress",
+              "type": "address"
+            },
+            {
+              "internalType": "address",
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "startingPrice",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "currentBid",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "currentBidder",
+              "type": "address"
+            },
+            {
+              "internalType": "uint256",
+              "name": "startTime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "endTime",
+              "type": "uint256"
+            },
+            {
+              "internalType": "bool",
+              "name": "ended",
+              "type": "bool"
+            },
+            {
+              "internalType": "bool",
+              "name": "vaultTransferred",
+              "type": "bool"
+            }
+          ],
+          "internalType": "struct VaultAuction.Auction[]",
+          "name": "",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "owner",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "name": "pendingReturns",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_auctionId",
+          "type": "uint256"
+        }
+      ],
+      "name": "placeBid",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "platformFeePercent",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "renounceOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "newOwner",
+          "type": "address"
+        }
+      ],
+      "name": "transferOwnership",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "_newFeePercent",
+          "type": "uint256"
+        }
+      ],
+      "name": "updatePlatformFee",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "withdraw",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0x93e7149f1ba74bbee0e67b8f6aba77953d1f25fbb7d5c8e7df22c19f6f09d95e",
+  "receipt": {
+    "to": null,
+    "from": "0x74BeF9E089fe705c9eDf41e53EF69Cb6A7814210",
+    "contractAddress": "0xFCF57Ffe87a1604A4eC0267BFBdc4E31c8bF1d43",
+    "transactionIndex": 8,
+    "gasUsed": "1614389",
+    "logsBloom": "0x00010000000000000000000000000000000000000000000000800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000020000000000000000000800000000000000000000000000000400400000000800000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000020000000000000000000200000000000000000000000000000000000000000000000",
+    "blockHash": "0x46ff79a8e482989a4ee0dbafe060078ea640349590f30f57ce8bead91ecd0652",
+    "transactionHash": "0x93e7149f1ba74bbee0e67b8f6aba77953d1f25fbb7d5c8e7df22c19f6f09d95e",
+    "logs": [
+      {
+        "transactionIndex": 8,
+        "blockNumber": 41154257,
+        "transactionHash": "0x93e7149f1ba74bbee0e67b8f6aba77953d1f25fbb7d5c8e7df22c19f6f09d95e",
+        "address": "0xFCF57Ffe87a1604A4eC0267BFBdc4E31c8bF1d43",
+        "topics": [
+          "0x8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0",
+          "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "0x00000000000000000000000074bef9e089fe705c9edf41e53ef69cb6a7814210"
+        ],
+        "data": "0x",
+        "logIndex": 32,
+        "blockHash": "0x46ff79a8e482989a4ee0dbafe060078ea640349590f30f57ce8bead91ecd0652"
+      }
+    ],
+    "blockNumber": 41154257,
+    "cumulativeGasUsed": "3243803",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [],
+  "numDeployments": 1,
+  "solcInputHash": "af5a74c652a9a23400c6e2f4db4b07d7",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.20+commit.a1b79de6\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"owner\",\"type\":\"address\"}],\"name\":\"OwnableInvalidOwner\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"OwnableUnauthorizedAccount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ReentrancyGuardReentrantCall\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"auctionId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"vaultAddress\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"creator\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"startingPrice\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"endTime\",\"type\":\"uint256\"}],\"name\":\"AuctionCreated\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"auctionId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"winner\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"winningBid\",\"type\":\"uint256\"}],\"name\":\"AuctionEnded\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"auctionId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"bidder\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"}],\"name\":\"BidPlaced\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"address\",\"name\":\"previousOwner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"OwnershipTransferred\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"auctionId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"winner\",\"type\":\"address\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"vaultAddress\",\"type\":\"address\"}],\"name\":\"VaultTransferred\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"AUCTION_DURATION\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MIN_BID_INCREMENT\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"auctionBids\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"bidder\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"auctionCount\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"name\":\"auctions\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"auctionId\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"vaultAddress\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"creator\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"startingPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"currentBid\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"currentBidder\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"startTime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"endTime\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"ended\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"vaultTransferred\",\"type\":\"bool\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"_vaultAddress\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"_startingPrice\",\"type\":\"uint256\"}],\"name\":\"createAuction\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"auctionId\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_auctionId\",\"type\":\"uint256\"}],\"name\":\"emergencyCancelAuction\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_auctionId\",\"type\":\"uint256\"}],\"name\":\"endAuction\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getActiveAuctions\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"auctionId\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"vaultAddress\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"creator\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"startingPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"currentBid\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"currentBidder\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"startTime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"endTime\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"ended\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"vaultTransferred\",\"type\":\"bool\"}],\"internalType\":\"struct VaultAuction.Auction[]\",\"name\":\"\",\"type\":\"tuple[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_auctionId\",\"type\":\"uint256\"}],\"name\":\"getAuction\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"auctionId\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"vaultAddress\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"creator\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"startingPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"currentBid\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"currentBidder\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"startTime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"endTime\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"ended\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"vaultTransferred\",\"type\":\"bool\"}],\"internalType\":\"struct VaultAuction.Auction\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_auctionId\",\"type\":\"uint256\"}],\"name\":\"getAuctionBids\",\"outputs\":[{\"components\":[{\"internalType\":\"address\",\"name\":\"bidder\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"timestamp\",\"type\":\"uint256\"}],\"internalType\":\"struct VaultAuction.Bid[]\",\"name\":\"\",\"type\":\"tuple[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"user\",\"type\":\"address\"}],\"name\":\"getUserAuctions\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"auctionId\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"vaultAddress\",\"type\":\"address\"},{\"internalType\":\"address\",\"name\":\"creator\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"startingPrice\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"currentBid\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"currentBidder\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"startTime\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"endTime\",\"type\":\"uint256\"},{\"internalType\":\"bool\",\"name\":\"ended\",\"type\":\"bool\"},{\"internalType\":\"bool\",\"name\":\"vaultTransferred\",\"type\":\"bool\"}],\"internalType\":\"struct VaultAuction.Auction[]\",\"name\":\"\",\"type\":\"tuple[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"owner\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"name\":\"pendingReturns\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_auctionId\",\"type\":\"uint256\"}],\"name\":\"placeBid\",\"outputs\":[],\"stateMutability\":\"payable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"platformFeePercent\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"renounceOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"newOwner\",\"type\":\"address\"}],\"name\":\"transferOwnership\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"_newFeePercent\",\"type\":\"uint256\"}],\"name\":\"updatePlatformFee\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"withdraw\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"}],\"devdoc\":{\"details\":\"10 dakikal\\u0131k a\\u00e7\\u0131k art\\u0131rma sistemi\",\"errors\":{\"OwnableInvalidOwner(address)\":[{\"details\":\"The owner is not a valid owner account. (eg. `address(0)`)\"}],\"OwnableUnauthorizedAccount(address)\":[{\"details\":\"The caller account is not authorized to perform an operation.\"}],\"ReentrancyGuardReentrantCall()\":[{\"details\":\"Unauthorized reentrant call.\"}]},\"kind\":\"dev\",\"methods\":{\"createAuction(address,uint256)\":{\"details\":\"Yeni auction ba\\u015flat\"},\"emergencyCancelAuction(uint256)\":{\"details\":\"Emergency: Auction'\\u0131 iptal et (sadece owner)\"},\"endAuction(uint256)\":{\"details\":\"Auction'\\u0131 sonland\\u0131r\"},\"getActiveAuctions()\":{\"details\":\"Aktif auction'lar\\u0131 getir\"},\"getAuction(uint256)\":{\"details\":\"Auction bilgilerini getir\"},\"getAuctionBids(uint256)\":{\"details\":\"Auction'daki t\\u00fcm teklifleri getir\"},\"getUserAuctions(address)\":{\"details\":\"Kullan\\u0131c\\u0131n\\u0131n auction'lar\\u0131n\\u0131 getir\"},\"owner()\":{\"details\":\"Returns the address of the current owner.\"},\"placeBid(uint256)\":{\"details\":\"Auction'a teklif ver\"},\"renounceOwnership()\":{\"details\":\"Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner.\"},\"transferOwnership(address)\":{\"details\":\"Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner.\"},\"updatePlatformFee(uint256)\":{\"details\":\"Platform \\u00fccreti oran\\u0131n\\u0131 g\\u00fcncelle (sadece owner)\"},\"withdraw()\":{\"details\":\"Bekleyen \\u00f6demeni \\u00e7ek\"}},\"title\":\"VaultAuction\",\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/VaultAuction.sol\":\"VaultAuction\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts/access/Ownable.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (access/Ownable.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {Context} from \\\"../utils/Context.sol\\\";\\n\\n/**\\n * @dev Contract module which provides a basic access control mechanism, where\\n * there is an account (an owner) that can be granted exclusive access to\\n * specific functions.\\n *\\n * The initial owner is set to the address provided by the deployer. This can\\n * later be changed with {transferOwnership}.\\n *\\n * This module is used through inheritance. It will make available the modifier\\n * `onlyOwner`, which can be applied to your functions to restrict their use to\\n * the owner.\\n */\\nabstract contract Ownable is Context {\\n    address private _owner;\\n\\n    /**\\n     * @dev The caller account is not authorized to perform an operation.\\n     */\\n    error OwnableUnauthorizedAccount(address account);\\n\\n    /**\\n     * @dev The owner is not a valid owner account. (eg. `address(0)`)\\n     */\\n    error OwnableInvalidOwner(address owner);\\n\\n    event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\\n\\n    /**\\n     * @dev Initializes the contract setting the address provided by the deployer as the initial owner.\\n     */\\n    constructor(address initialOwner) {\\n        if (initialOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(initialOwner);\\n    }\\n\\n    /**\\n     * @dev Throws if called by any account other than the owner.\\n     */\\n    modifier onlyOwner() {\\n        _checkOwner();\\n        _;\\n    }\\n\\n    /**\\n     * @dev Returns the address of the current owner.\\n     */\\n    function owner() public view virtual returns (address) {\\n        return _owner;\\n    }\\n\\n    /**\\n     * @dev Throws if the sender is not the owner.\\n     */\\n    function _checkOwner() internal view virtual {\\n        if (owner() != _msgSender()) {\\n            revert OwnableUnauthorizedAccount(_msgSender());\\n        }\\n    }\\n\\n    /**\\n     * @dev Leaves the contract without owner. It will not be possible to call\\n     * `onlyOwner` functions. Can only be called by the current owner.\\n     *\\n     * NOTE: Renouncing ownership will leave the contract without an owner,\\n     * thereby disabling any functionality that is only available to the owner.\\n     */\\n    function renounceOwnership() public virtual onlyOwner {\\n        _transferOwnership(address(0));\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Can only be called by the current owner.\\n     */\\n    function transferOwnership(address newOwner) public virtual onlyOwner {\\n        if (newOwner == address(0)) {\\n            revert OwnableInvalidOwner(address(0));\\n        }\\n        _transferOwnership(newOwner);\\n    }\\n\\n    /**\\n     * @dev Transfers ownership of the contract to a new account (`newOwner`).\\n     * Internal function without access restriction.\\n     */\\n    function _transferOwnership(address newOwner) internal virtual {\\n        address oldOwner = _owner;\\n        _owner = newOwner;\\n        emit OwnershipTransferred(oldOwner, newOwner);\\n    }\\n}\\n\",\"keccak256\":\"0xff6d0bb2e285473e5311d9d3caacb525ae3538a80758c10649a4d61029b017bb\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC721/IERC721.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC721/IERC721.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC165} from \\\"../../utils/introspection/IERC165.sol\\\";\\n\\n/**\\n * @dev Required interface of an ERC721 compliant contract.\\n */\\ninterface IERC721 is IERC165 {\\n    /**\\n     * @dev Emitted when `tokenId` token is transferred from `from` to `to`.\\n     */\\n    event Transfer(address indexed from, address indexed to, uint256 indexed tokenId);\\n\\n    /**\\n     * @dev Emitted when `owner` enables `approved` to manage the `tokenId` token.\\n     */\\n    event Approval(address indexed owner, address indexed approved, uint256 indexed tokenId);\\n\\n    /**\\n     * @dev Emitted when `owner` enables or disables (`approved`) `operator` to manage all of its assets.\\n     */\\n    event ApprovalForAll(address indexed owner, address indexed operator, bool approved);\\n\\n    /**\\n     * @dev Returns the number of tokens in ``owner``'s account.\\n     */\\n    function balanceOf(address owner) external view returns (uint256 balance);\\n\\n    /**\\n     * @dev Returns the owner of the `tokenId` token.\\n     *\\n     * Requirements:\\n     *\\n     * - `tokenId` must exist.\\n     */\\n    function ownerOf(uint256 tokenId) external view returns (address owner);\\n\\n    /**\\n     * @dev Safely transfers `tokenId` token from `from` to `to`.\\n     *\\n     * Requirements:\\n     *\\n     * - `from` cannot be the zero address.\\n     * - `to` cannot be the zero address.\\n     * - `tokenId` token must exist and be owned by `from`.\\n     * - If the caller is not `from`, it must be approved to move this token by either {approve} or {setApprovalForAll}.\\n     * - If `to` refers to a smart contract, it must implement {IERC721Receiver-onERC721Received}, which is called upon\\n     *   a safe transfer.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function safeTransferFrom(address from, address to, uint256 tokenId, bytes calldata data) external;\\n\\n    /**\\n     * @dev Safely transfers `tokenId` token from `from` to `to`, checking first that contract recipients\\n     * are aware of the ERC721 protocol to prevent tokens from being forever locked.\\n     *\\n     * Requirements:\\n     *\\n     * - `from` cannot be the zero address.\\n     * - `to` cannot be the zero address.\\n     * - `tokenId` token must exist and be owned by `from`.\\n     * - If the caller is not `from`, it must have been allowed to move this token by either {approve} or\\n     *   {setApprovalForAll}.\\n     * - If `to` refers to a smart contract, it must implement {IERC721Receiver-onERC721Received}, which is called upon\\n     *   a safe transfer.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function safeTransferFrom(address from, address to, uint256 tokenId) external;\\n\\n    /**\\n     * @dev Transfers `tokenId` token from `from` to `to`.\\n     *\\n     * WARNING: Note that the caller is responsible to confirm that the recipient is capable of receiving ERC721\\n     * or else they may be permanently lost. Usage of {safeTransferFrom} prevents loss, though the caller must\\n     * understand this adds an external call which potentially creates a reentrancy vulnerability.\\n     *\\n     * Requirements:\\n     *\\n     * - `from` cannot be the zero address.\\n     * - `to` cannot be the zero address.\\n     * - `tokenId` token must be owned by `from`.\\n     * - If the caller is not `from`, it must be approved to move this token by either {approve} or {setApprovalForAll}.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transferFrom(address from, address to, uint256 tokenId) external;\\n\\n    /**\\n     * @dev Gives permission to `to` to transfer `tokenId` token to another account.\\n     * The approval is cleared when the token is transferred.\\n     *\\n     * Only a single account can be approved at a time, so approving the zero address clears previous approvals.\\n     *\\n     * Requirements:\\n     *\\n     * - The caller must own the token or be an approved operator.\\n     * - `tokenId` must exist.\\n     *\\n     * Emits an {Approval} event.\\n     */\\n    function approve(address to, uint256 tokenId) external;\\n\\n    /**\\n     * @dev Approve or remove `operator` as an operator for the caller.\\n     * Operators can call {transferFrom} or {safeTransferFrom} for any token owned by the caller.\\n     *\\n     * Requirements:\\n     *\\n     * - The `operator` cannot be the address zero.\\n     *\\n     * Emits an {ApprovalForAll} event.\\n     */\\n    function setApprovalForAll(address operator, bool approved) external;\\n\\n    /**\\n     * @dev Returns the account approved for `tokenId` token.\\n     *\\n     * Requirements:\\n     *\\n     * - `tokenId` must exist.\\n     */\\n    function getApproved(uint256 tokenId) external view returns (address operator);\\n\\n    /**\\n     * @dev Returns if the `operator` is allowed to manage all of the assets of `owner`.\\n     *\\n     * See {setApprovalForAll}\\n     */\\n    function isApprovedForAll(address owner, address operator) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x5ef46daa3b58ef2702279d514780316efaa952915ee1aa3396f041ee2982b0b4\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC721/IERC721Receiver.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @title ERC721 token receiver interface\\n * @dev Interface for any contract that wants to support safeTransfers\\n * from ERC721 asset contracts.\\n */\\ninterface IERC721Receiver {\\n    /**\\n     * @dev Whenever an {IERC721} `tokenId` token is transferred to this contract via {IERC721-safeTransferFrom}\\n     * by `operator` from `from`, this function is called.\\n     *\\n     * It must return its Solidity selector to confirm the token transfer.\\n     * If any other value is returned or the interface is not implemented by the recipient, the transfer will be\\n     * reverted.\\n     *\\n     * The selector can be obtained in Solidity with `IERC721Receiver.onERC721Received.selector`.\\n     */\\n    function onERC721Received(\\n        address operator,\\n        address from,\\n        uint256 tokenId,\\n        bytes calldata data\\n    ) external returns (bytes4);\\n}\\n\",\"keccak256\":\"0x7f7a26306c79a65fb8b3b6c757cd74660c532cd8a02e165488e30027dd34ca49\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Context.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Provides information about the current execution context, including the\\n * sender of the transaction and its data. While these are generally available\\n * via msg.sender and msg.data, they should not be accessed in such a direct\\n * manner, since when dealing with meta-transactions the account sending and\\n * paying for execution may not be the actual sender (as far as an application\\n * is concerned).\\n *\\n * This contract is only required for intermediate, library-like contracts.\\n */\\nabstract contract Context {\\n    function _msgSender() internal view virtual returns (address) {\\n        return msg.sender;\\n    }\\n\\n    function _msgData() internal view virtual returns (bytes calldata) {\\n        return msg.data;\\n    }\\n\\n    function _contextSuffixLength() internal view virtual returns (uint256) {\\n        return 0;\\n    }\\n}\\n\",\"keccak256\":\"0x493033a8d1b176a037b2cc6a04dad01a5c157722049bbecf632ca876224dd4b2\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/ReentrancyGuard.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/ReentrancyGuard.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Contract module that helps prevent reentrant calls to a function.\\n *\\n * Inheriting from `ReentrancyGuard` will make the {nonReentrant} modifier\\n * available, which can be applied to functions to make sure there are no nested\\n * (reentrant) calls to them.\\n *\\n * Note that because there is a single `nonReentrant` guard, functions marked as\\n * `nonReentrant` may not call one another. This can be worked around by making\\n * those functions `private`, and then adding `external` `nonReentrant` entry\\n * points to them.\\n *\\n * TIP: If you would like to learn more about reentrancy and alternative ways\\n * to protect against it, check out our blog post\\n * https://blog.openzeppelin.com/reentrancy-after-istanbul/[Reentrancy After Istanbul].\\n */\\nabstract contract ReentrancyGuard {\\n    // Booleans are more expensive than uint256 or any type that takes up a full\\n    // word because each write operation emits an extra SLOAD to first read the\\n    // slot's contents, replace the bits taken up by the boolean, and then write\\n    // back. This is the compiler's defense against contract upgrades and\\n    // pointer aliasing, and it cannot be disabled.\\n\\n    // The values being non-zero value makes deployment a bit more expensive,\\n    // but in exchange the refund on every call to nonReentrant will be lower in\\n    // amount. Since refunds are capped to a percentage of the total\\n    // transaction's gas, it is best to keep them low in cases like this one, to\\n    // increase the likelihood of the full refund coming into effect.\\n    uint256 private constant NOT_ENTERED = 1;\\n    uint256 private constant ENTERED = 2;\\n\\n    uint256 private _status;\\n\\n    /**\\n     * @dev Unauthorized reentrant call.\\n     */\\n    error ReentrancyGuardReentrantCall();\\n\\n    constructor() {\\n        _status = NOT_ENTERED;\\n    }\\n\\n    /**\\n     * @dev Prevents a contract from calling itself, directly or indirectly.\\n     * Calling a `nonReentrant` function from another `nonReentrant`\\n     * function is not supported. It is possible to prevent this from happening\\n     * by making the `nonReentrant` function external, and making it call a\\n     * `private` function that does the actual work.\\n     */\\n    modifier nonReentrant() {\\n        _nonReentrantBefore();\\n        _;\\n        _nonReentrantAfter();\\n    }\\n\\n    function _nonReentrantBefore() private {\\n        // On the first call to nonReentrant, _status will be NOT_ENTERED\\n        if (_status == ENTERED) {\\n            revert ReentrancyGuardReentrantCall();\\n        }\\n\\n        // Any calls to nonReentrant after this point will fail\\n        _status = ENTERED;\\n    }\\n\\n    function _nonReentrantAfter() private {\\n        // By storing the original value once again, a refund is triggered (see\\n        // https://eips.ethereum.org/EIPS/eip-2200)\\n        _status = NOT_ENTERED;\\n    }\\n\\n    /**\\n     * @dev Returns true if the reentrancy guard is currently set to \\\"entered\\\", which indicates there is a\\n     * `nonReentrant` function in the call stack.\\n     */\\n    function _reentrancyGuardEntered() internal view returns (bool) {\\n        return _status == ENTERED;\\n    }\\n}\\n\",\"keccak256\":\"0xf980daa263b661ab8ddee7d4fd833c7da7e7995e2c359ff1f17e67e4112f2236\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/introspection/IERC165.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/introspection/IERC165.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Interface of the ERC165 standard, as defined in the\\n * https://eips.ethereum.org/EIPS/eip-165[EIP].\\n *\\n * Implementers can declare support of contract interfaces, which can then be\\n * queried by others ({ERC165Checker}).\\n *\\n * For an implementation, see {ERC165}.\\n */\\ninterface IERC165 {\\n    /**\\n     * @dev Returns true if this contract implements the interface defined by\\n     * `interfaceId`. See the corresponding\\n     * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[EIP section]\\n     * to learn more about how these ids are created.\\n     *\\n     * This function call must use less than 30 000 gas.\\n     */\\n    function supportsInterface(bytes4 interfaceId) external view returns (bool);\\n}\\n\",\"keccak256\":\"0x4296879f55019b23e135000eb36896057e7101fb7fb859c5ef690cf14643757b\",\"license\":\"MIT\"},\"contracts/NFTVault.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\r\\npragma solidity ^0.8.20;\\r\\n\\r\\nimport \\\"@openzeppelin/contracts/token/ERC721/IERC721.sol\\\";\\r\\nimport \\\"@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol\\\";\\r\\nimport \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\r\\nimport \\\"@openzeppelin/contracts/utils/ReentrancyGuard.sol\\\";\\r\\n\\r\\n/**\\r\\n * @title NFTVault\\r\\n * @dev Tek bir kasa kontrat\\u0131 - NFT'leri tutar ve lottery ile a\\u00e7\\u0131l\\u0131r\\r\\n */\\r\\ncontract NFTVault is IERC721Receiver, Ownable, ReentrancyGuard {\\r\\n    struct NFTItem {\\r\\n        address contractAddress;\\r\\n        uint256 tokenId;\\r\\n        uint256 weight; // \\u00c7\\u0131kma olas\\u0131l\\u0131\\u011f\\u0131 (1-100 aras\\u0131)\\r\\n        bool claimed;\\r\\n    }\\r\\n\\r\\n    struct VaultInfo {\\r\\n        uint256 vaultId;\\r\\n        address creator;\\r\\n        bool opened;\\r\\n        bool active;\\r\\n        uint256 totalWeight;\\r\\n        uint256 createdAt;\\r\\n    }\\r\\n\\r\\n    NFTItem[] public nftItems;\\r\\n    VaultInfo public vaultInfo;\\r\\n    address public auctionContract;\\r\\n    address public lotteryContract;\\r\\n    address public winner; // Kasay\\u0131 sat\\u0131n alan ki\\u015fi\\r\\n    \\r\\n    mapping(address => bool) public authorizedContracts;\\r\\n\\r\\n    event NFTAdded(address indexed nftContract, uint256 indexed tokenId, uint256 weight);\\r\\n    event VaultOpened(address indexed opener, address indexed nftContract, uint256 indexed tokenId);\\r\\n    event NFTClaimed(address indexed claimer, address indexed nftContract, uint256 indexed tokenId);\\r\\n\\r\\n    modifier onlyAuthorized() {\\r\\n        require(authorizedContracts[msg.sender] || msg.sender == owner(), \\\"Not authorized\\\");\\r\\n        _;\\r\\n    }\\r\\n\\r\\n    modifier onlyWinner() {\\r\\n        require(msg.sender == winner, \\\"Only vault winner can open\\\");\\r\\n        _;\\r\\n    }\\r\\n\\r\\n    constructor() Ownable(msg.sender) {\\r\\n        // Constructor bo\\u015f - initialize fonksiyonu ile ba\\u015flat\\u0131lacak\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Vault'u ba\\u015flat\\u0131r (factory taraf\\u0131ndan \\u00e7a\\u011fr\\u0131l\\u0131r)\\r\\n     */\\r\\n    function initialize(\\r\\n        uint256 _vaultId,\\r\\n        address _creator,\\r\\n        address _auctionContract,\\r\\n        address _lotteryContract\\r\\n    ) external {\\r\\n        require(vaultInfo.creator == address(0), \\\"Already initialized\\\");\\r\\n        \\r\\n        vaultInfo = VaultInfo({\\r\\n            vaultId: _vaultId,\\r\\n            creator: _creator,\\r\\n            opened: false,\\r\\n            active: true,\\r\\n            totalWeight: 0,\\r\\n            createdAt: block.timestamp\\r\\n        });\\r\\n\\r\\n        auctionContract = _auctionContract;\\r\\n        lotteryContract = _lotteryContract;\\r\\n        \\r\\n        // Authorize contracts\\r\\n        authorizedContracts[_auctionContract] = true;\\r\\n        authorizedContracts[_lotteryContract] = true;\\r\\n        \\r\\n        _transferOwnership(_creator);\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Vault'a NFT ekler (sadece creator)\\r\\n     */\\r\\n    function addNFT(\\r\\n        address _nftContract,\\r\\n        uint256 _tokenId,\\r\\n        uint256 _weight\\r\\n    ) external onlyOwner {\\r\\n        require(!vaultInfo.opened, \\\"Vault already opened\\\");\\r\\n        require(_weight > 0 && _weight <= 100, \\\"Invalid weight\\\");\\r\\n        \\r\\n        // NFT'yi vault'a transfer et\\r\\n        IERC721(_nftContract).safeTransferFrom(msg.sender, address(this), _tokenId);\\r\\n        \\r\\n        nftItems.push(NFTItem({\\r\\n            contractAddress: _nftContract,\\r\\n            tokenId: _tokenId,\\r\\n            weight: _weight,\\r\\n            claimed: false\\r\\n        }));\\r\\n\\r\\n        vaultInfo.totalWeight += _weight;\\r\\n        \\r\\n        emit NFTAdded(_nftContract, _tokenId, _weight);\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Auction kazanan\\u0131n\\u0131 set eder (sadece auction contract)\\r\\n     */\\r\\n    function setWinner(address _winner) external onlyAuthorized {\\r\\n        require(winner == address(0), \\\"Winner already set\\\");\\r\\n        require(nftItems.length > 0, \\\"No NFTs in vault\\\");\\r\\n        winner = _winner;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Vault'u a\\u00e7ar ve rastgele NFT se\\u00e7er\\r\\n     */\\r\\n    function openVault() external onlyWinner nonReentrant {\\r\\n        require(!vaultInfo.opened, \\\"Vault already opened\\\");\\r\\n        require(nftItems.length > 0, \\\"No NFTs in vault\\\");\\r\\n\\r\\n        vaultInfo.opened = true;\\r\\n\\r\\n        // Lottery contract'tan rastgele say\\u0131 al\\r\\n        uint256 randomNumber = IVRFLottery(lotteryContract).getRandomNumber(vaultInfo.vaultId);\\r\\n        \\r\\n        // Weighted selection algoritmas\\u0131\\r\\n        uint256 selectedIndex = selectNFTByWeight(randomNumber);\\r\\n        \\r\\n        emit VaultOpened(msg.sender, nftItems[selectedIndex].contractAddress, nftItems[selectedIndex].tokenId);\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Se\\u00e7ilen NFT'yi claim et\\r\\n     */\\r\\n    function claimNFT() external onlyWinner {\\r\\n        require(vaultInfo.opened, \\\"Vault not opened yet\\\");\\r\\n        \\r\\n        // A\\u00e7\\u0131lan NFT'yi bul\\r\\n        for (uint256 i = 0; i < nftItems.length; i++) {\\r\\n            if (!nftItems[i].claimed) {\\r\\n                // \\u0130lk claim edilmemi\\u015f NFT'yi ver (bu opened event'teki ile ayn\\u0131 olacak)\\r\\n                nftItems[i].claimed = true;\\r\\n                \\r\\n                IERC721(nftItems[i].contractAddress).safeTransferFrom(\\r\\n                    address(this),\\r\\n                    msg.sender,\\r\\n                    nftItems[i].tokenId\\r\\n                );\\r\\n                \\r\\n                emit NFTClaimed(msg.sender, nftItems[i].contractAddress, nftItems[i].tokenId);\\r\\n                break;\\r\\n            }\\r\\n        }\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Weight'e g\\u00f6re NFT se\\u00e7\\r\\n     */\\r\\n    function selectNFTByWeight(uint256 randomNumber) internal view returns (uint256) {\\r\\n        uint256 randomWeight = randomNumber % vaultInfo.totalWeight;\\r\\n        uint256 currentWeight = 0;\\r\\n\\r\\n        for (uint256 i = 0; i < nftItems.length; i++) {\\r\\n            currentWeight += nftItems[i].weight;\\r\\n            if (randomWeight < currentWeight) {\\r\\n                return i;\\r\\n            }\\r\\n        }\\r\\n\\r\\n        // Fallback (should never happen)\\r\\n        return nftItems.length - 1;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Vault bilgilerini getir\\r\\n     */\\r\\n    function getVaultInfo() external view returns (VaultInfo memory) {\\r\\n        return vaultInfo;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Vault'taki t\\u00fcm NFT'leri getir\\r\\n     */\\r\\n    function getNFTItems() external view returns (NFTItem[] memory) {\\r\\n        return nftItems;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev NFT'lerin toplam say\\u0131s\\u0131n\\u0131 getir\\r\\n     */\\r\\n    function getNFTCount() external view returns (uint256) {\\r\\n        return nftItems.length;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Emergency: Kalan NFT'leri creator'a geri g\\u00f6nder (sadece owner)\\r\\n     */\\r\\n    function emergencyWithdraw() external onlyOwner {\\r\\n        require(!vaultInfo.opened, \\\"Cannot withdraw from opened vault\\\");\\r\\n        \\r\\n        for (uint256 i = 0; i < nftItems.length; i++) {\\r\\n            if (!nftItems[i].claimed) {\\r\\n                IERC721(nftItems[i].contractAddress).safeTransferFrom(\\r\\n                    address(this),\\r\\n                    vaultInfo.creator,\\r\\n                    nftItems[i].tokenId\\r\\n                );\\r\\n            }\\r\\n        }\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev ERC721 token al\\u0131m\\u0131n\\u0131 destekle\\r\\n     */\\r\\n    function onERC721Received(\\r\\n        address,\\r\\n        address,\\r\\n        uint256,\\r\\n        bytes calldata\\r\\n    ) external pure override returns (bytes4) {\\r\\n        return this.onERC721Received.selector;\\r\\n    }\\r\\n}\\r\\n\\r\\n/**\\r\\n * @dev VRF Lottery interface\\r\\n */\\r\\ninterface IVRFLottery {\\r\\n    function getRandomNumber(uint256 vaultId) external returns (uint256);\\r\\n}\",\"keccak256\":\"0xcf3b9b1ca47d95a20f092d012a72168c6f5cfbc32a29ec7898a557477a6b0ac5\",\"license\":\"MIT\"},\"contracts/VaultAuction.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\r\\npragma solidity ^0.8.20;\\r\\n\\r\\nimport \\\"@openzeppelin/contracts/access/Ownable.sol\\\";\\r\\nimport \\\"@openzeppelin/contracts/utils/ReentrancyGuard.sol\\\";\\r\\nimport \\\"./NFTVault.sol\\\";\\r\\n\\r\\n/**\\r\\n * @title VaultAuction\\r\\n * @dev 10 dakikal\\u0131k a\\u00e7\\u0131k art\\u0131rma sistemi\\r\\n */\\r\\ncontract VaultAuction is Ownable, ReentrancyGuard {\\r\\n    struct Auction {\\r\\n        uint256 auctionId;\\r\\n        address vaultAddress;\\r\\n        address creator;\\r\\n        uint256 startingPrice;\\r\\n        uint256 currentBid;\\r\\n        address currentBidder;\\r\\n        uint256 startTime;\\r\\n        uint256 endTime;\\r\\n        bool ended;\\r\\n        bool vaultTransferred;\\r\\n    }\\r\\n\\r\\n    struct Bid {\\r\\n        address bidder;\\r\\n        uint256 amount;\\r\\n        uint256 timestamp;\\r\\n    }\\r\\n\\r\\n    mapping(uint256 => Auction) public auctions;\\r\\n    mapping(uint256 => Bid[]) public auctionBids;\\r\\n    mapping(address => uint256) public pendingReturns;\\r\\n    \\r\\n    uint256 public auctionCount;\\r\\n    uint256 public constant AUCTION_DURATION = 10 minutes;\\r\\n    uint256 public constant MIN_BID_INCREMENT = 0.001 ether; // Minimum art\\u0131\\u015f\\r\\n    uint256 public platformFeePercent = 5; // %5 platform \\u00fccreti\\r\\n\\r\\n    constructor() Ownable(msg.sender) {}\\r\\n\\r\\n    event AuctionCreated(\\r\\n        uint256 indexed auctionId,\\r\\n        address indexed vaultAddress,\\r\\n        address indexed creator,\\r\\n        uint256 startingPrice,\\r\\n        uint256 endTime\\r\\n    );\\r\\n\\r\\n    event BidPlaced(\\r\\n        uint256 indexed auctionId,\\r\\n        address indexed bidder,\\r\\n        uint256 amount,\\r\\n        uint256 timestamp\\r\\n    );\\r\\n\\r\\n    event AuctionEnded(\\r\\n        uint256 indexed auctionId,\\r\\n        address indexed winner,\\r\\n        uint256 winningBid\\r\\n    );\\r\\n\\r\\n    event VaultTransferred(\\r\\n        uint256 indexed auctionId,\\r\\n        address indexed winner,\\r\\n        address indexed vaultAddress\\r\\n    );\\r\\n\\r\\n    /**\\r\\n     * @dev Yeni auction ba\\u015flat\\r\\n     */\\r\\n    function createAuction(\\r\\n        address _vaultAddress,\\r\\n        uint256 _startingPrice\\r\\n    ) external returns (uint256 auctionId) {\\r\\n        require(_vaultAddress != address(0), \\\"Invalid vault address\\\");\\r\\n        require(_startingPrice > 0, \\\"Starting price must be > 0\\\");\\r\\n        \\r\\n        // Vault'un ge\\u00e7erlili\\u011fini kontrol et\\r\\n        NFTVault vault = NFTVault(_vaultAddress);\\r\\n        require(vault.owner() == msg.sender, \\\"Not vault owner\\\");\\r\\n        require(vault.getNFTCount() > 0, \\\"Vault has no NFTs\\\");\\r\\n        \\r\\n        auctionCount++;\\r\\n        auctionId = auctionCount;\\r\\n        \\r\\n        uint256 endTime = block.timestamp + AUCTION_DURATION;\\r\\n        \\r\\n        auctions[auctionId] = Auction({\\r\\n            auctionId: auctionId,\\r\\n            vaultAddress: _vaultAddress,\\r\\n            creator: msg.sender,\\r\\n            startingPrice: _startingPrice,\\r\\n            currentBid: 0,\\r\\n            currentBidder: address(0),\\r\\n            startTime: block.timestamp,\\r\\n            endTime: endTime,\\r\\n            ended: false,\\r\\n            vaultTransferred: false\\r\\n        });\\r\\n\\r\\n        emit AuctionCreated(auctionId, _vaultAddress, msg.sender, _startingPrice, endTime);\\r\\n        \\r\\n        return auctionId;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Auction'a teklif ver\\r\\n     */\\r\\n    function placeBid(uint256 _auctionId) external payable nonReentrant {\\r\\n        Auction storage auction = auctions[_auctionId];\\r\\n        \\r\\n        require(auction.auctionId != 0, \\\"Auction does not exist\\\");\\r\\n        require(block.timestamp < auction.endTime, \\\"Auction ended\\\");\\r\\n        require(msg.value > auction.currentBid, \\\"Bid too low\\\");\\r\\n        \\r\\n        // \\u0130lk teklif ba\\u015flang\\u0131\\u00e7 fiyat\\u0131ndan y\\u00fcksek olmal\\u0131\\r\\n        if (auction.currentBid == 0) {\\r\\n            require(msg.value >= auction.startingPrice, \\\"Bid below starting price\\\");\\r\\n        } else {\\r\\n            require(\\r\\n                msg.value >= auction.currentBid + MIN_BID_INCREMENT,\\r\\n                \\\"Bid increment too low\\\"\\r\\n            );\\r\\n        }\\r\\n\\r\\n        // \\u00d6nceki en y\\u00fcksek teklifi veren ki\\u015fiye paras\\u0131n\\u0131 geri verme i\\u00e7in kaydet\\r\\n        if (auction.currentBidder != address(0)) {\\r\\n            pendingReturns[auction.currentBidder] += auction.currentBid;\\r\\n        }\\r\\n\\r\\n        // Yeni en y\\u00fcksek teklifi kaydet\\r\\n        auction.currentBid = msg.value;\\r\\n        auction.currentBidder = msg.sender;\\r\\n\\r\\n        // Bid history'e ekle\\r\\n        auctionBids[_auctionId].push(Bid({\\r\\n            bidder: msg.sender,\\r\\n            amount: msg.value,\\r\\n            timestamp: block.timestamp\\r\\n        }));\\r\\n\\r\\n        emit BidPlaced(_auctionId, msg.sender, msg.value, block.timestamp);\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Auction'\\u0131 sonland\\u0131r\\r\\n     */\\r\\n    function endAuction(uint256 _auctionId) external nonReentrant {\\r\\n        Auction storage auction = auctions[_auctionId];\\r\\n        \\r\\n        require(auction.auctionId != 0, \\\"Auction does not exist\\\");\\r\\n        require(block.timestamp >= auction.endTime, \\\"Auction not yet ended\\\");\\r\\n        require(!auction.ended, \\\"Auction already ended\\\");\\r\\n\\r\\n        auction.ended = true;\\r\\n\\r\\n        if (auction.currentBidder != address(0)) {\\r\\n            // Vault'u kazanana transfer et\\r\\n            transferVaultToWinner(_auctionId);\\r\\n            \\r\\n            // Platform \\u00fccreti ve yarat\\u0131c\\u0131ya \\u00f6deme\\r\\n            uint256 platformFee = (auction.currentBid * platformFeePercent) / 100;\\r\\n            uint256 creatorPayment = auction.currentBid - platformFee;\\r\\n            \\r\\n            pendingReturns[auction.creator] += creatorPayment;\\r\\n            pendingReturns[owner()] += platformFee;\\r\\n        }\\r\\n\\r\\n        emit AuctionEnded(_auctionId, auction.currentBidder, auction.currentBid);\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Vault'u kazanana transfer et\\r\\n     */\\r\\n    function transferVaultToWinner(uint256 _auctionId) internal {\\r\\n        Auction storage auction = auctions[_auctionId];\\r\\n        \\r\\n        require(auction.currentBidder != address(0), \\\"No winner\\\");\\r\\n        require(!auction.vaultTransferred, \\\"Vault already transferred\\\");\\r\\n\\r\\n        auction.vaultTransferred = true;\\r\\n\\r\\n        // Vault kontrat\\u0131nda kazanan\\u0131 set et\\r\\n        NFTVault vault = NFTVault(auction.vaultAddress);\\r\\n        vault.setWinner(auction.currentBidder);\\r\\n\\r\\n        emit VaultTransferred(_auctionId, auction.currentBidder, auction.vaultAddress);\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Bekleyen \\u00f6demeni \\u00e7ek\\r\\n     */\\r\\n    function withdraw() external nonReentrant {\\r\\n        uint256 amount = pendingReturns[msg.sender];\\r\\n        require(amount > 0, \\\"No pending returns\\\");\\r\\n\\r\\n        pendingReturns[msg.sender] = 0;\\r\\n        \\r\\n        (bool success, ) = payable(msg.sender).call{value: amount}(\\\"\\\");\\r\\n        require(success, \\\"Withdrawal failed\\\");\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Auction bilgilerini getir\\r\\n     */\\r\\n    function getAuction(uint256 _auctionId) external view returns (Auction memory) {\\r\\n        return auctions[_auctionId];\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Auction'daki t\\u00fcm teklifleri getir\\r\\n     */\\r\\n    function getAuctionBids(uint256 _auctionId) external view returns (Bid[] memory) {\\r\\n        return auctionBids[_auctionId];\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Aktif auction'lar\\u0131 getir\\r\\n     */\\r\\n    function getActiveAuctions() external view returns (Auction[] memory) {\\r\\n        uint256 activeCount = 0;\\r\\n        \\r\\n        // Aktif auction say\\u0131s\\u0131n\\u0131 say\\r\\n        for (uint256 i = 1; i <= auctionCount; i++) {\\r\\n            if (!auctions[i].ended && block.timestamp < auctions[i].endTime) {\\r\\n                activeCount++;\\r\\n            }\\r\\n        }\\r\\n        \\r\\n        // Aktif auction'lar\\u0131 topla\\r\\n        Auction[] memory activeAuctions = new Auction[](activeCount);\\r\\n        uint256 index = 0;\\r\\n        \\r\\n        for (uint256 i = 1; i <= auctionCount; i++) {\\r\\n            if (!auctions[i].ended && block.timestamp < auctions[i].endTime) {\\r\\n                activeAuctions[index] = auctions[i];\\r\\n                index++;\\r\\n            }\\r\\n        }\\r\\n        \\r\\n        return activeAuctions;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Kullan\\u0131c\\u0131n\\u0131n auction'lar\\u0131n\\u0131 getir\\r\\n     */\\r\\n    function getUserAuctions(address user) external view returns (Auction[] memory) {\\r\\n        uint256 userAuctionCount = 0;\\r\\n        \\r\\n        // Kullan\\u0131c\\u0131n\\u0131n auction say\\u0131s\\u0131n\\u0131 say\\r\\n        for (uint256 i = 1; i <= auctionCount; i++) {\\r\\n            if (auctions[i].creator == user) {\\r\\n                userAuctionCount++;\\r\\n            }\\r\\n        }\\r\\n        \\r\\n        // Kullan\\u0131c\\u0131n\\u0131n auction'lar\\u0131n\\u0131 topla\\r\\n        Auction[] memory userAuctions = new Auction[](userAuctionCount);\\r\\n        uint256 index = 0;\\r\\n        \\r\\n        for (uint256 i = 1; i <= auctionCount; i++) {\\r\\n            if (auctions[i].creator == user) {\\r\\n                userAuctions[index] = auctions[i];\\r\\n                index++;\\r\\n            }\\r\\n        }\\r\\n        \\r\\n        return userAuctions;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Platform \\u00fccreti oran\\u0131n\\u0131 g\\u00fcncelle (sadece owner)\\r\\n     */\\r\\n    function updatePlatformFee(uint256 _newFeePercent) external onlyOwner {\\r\\n        require(_newFeePercent <= 10, \\\"Fee too high\\\"); // Max %10\\r\\n        platformFeePercent = _newFeePercent;\\r\\n    }\\r\\n\\r\\n    /**\\r\\n     * @dev Emergency: Auction'\\u0131 iptal et (sadece owner)\\r\\n     */\\r\\n    function emergencyCancelAuction(uint256 _auctionId) external onlyOwner {\\r\\n        Auction storage auction = auctions[_auctionId];\\r\\n        require(!auction.ended, \\\"Auction already ended\\\");\\r\\n        \\r\\n        auction.ended = true;\\r\\n        \\r\\n        // En y\\u00fcksek teklifi verene paras\\u0131n\\u0131 geri ver\\r\\n        if (auction.currentBidder != address(0)) {\\r\\n            pendingReturns[auction.currentBidder] += auction.currentBid;\\r\\n        }\\r\\n    }\\r\\n}\",\"keccak256\":\"0x1ec3057dba5b0ef74872f35614cd5e1f2ac38d5fd5ffde7a1f06738ae6503316\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x6080604052600560065534801561001557600080fd5b50338061003c57604051631e4fbdf760e01b81526000600482015260240160405180910390fd5b6100458161004f565b506001805561009f565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b611ab7806100ae6000396000f3fe60806040526004361061011f5760003560e01c80638c639a85116100a0578063b9a2de3a11610064578063b9a2de3a146103e9578063cf44b5d514610409578063f2fde38b1461042b578063f7e882981461044b578063ff3ad0b41461046b57600080fd5b80638c639a85146103625780638da5cb5b146103785780639979ef45146103a0578063a271e525146103b3578063aa0b5988146103c957600080fd5b80635f93de49116100e75780635f93de491461029357806370b4768e146102d8578063715018a61461030557806371943bce1461031a57806378bd79351461033557600080fd5b806326b387bb146101245780632ad71573146101645780632ae11ca81461017a5780633ccfd60b1461019c578063571a26a0146101b1575b600080fd5b34801561013057600080fd5b5061015161013f3660046117a5565b60046020526000908152604090205481565b6040519081526020015b60405180910390f35b34801561017057600080fd5b5061015160055481565b34801561018657600080fd5b5061019a6101953660046117c9565b61048b565b005b3480156101a857600080fd5b5061019a610553565b3480156101bd57600080fd5b506102316101cc3660046117c9565b600260208190526000918252604090912080546001820154928201546003830154600484015460058501546006860154600787015460089097015495976001600160a01b03908116979581169694959394921692909160ff808216916101009004168a565b604080519a8b526001600160a01b03998a1660208c0152978916978a019790975260608901959095526080880193909352941660a086015260c085019390935260e084019290925290151561010083015215156101208201526101400161015b565b34801561029f57600080fd5b506102b36102ae3660046117e2565b610655565b604080516001600160a01b03909416845260208401929092529082015260600161015b565b3480156102e457600080fd5b506102f86102f33660046117c9565b6106a1565b60405161015b9190611804565b34801561031157600080fd5b5061019a610736565b34801561032657600080fd5b5061015166038d7ea4c6800081565b34801561034157600080fd5b506103556103503660046117c9565b610748565b60405161015b9190611907565b34801561036e57600080fd5b5061015160065481565b34801561038457600080fd5b506000546040516001600160a01b03909116815260200161015b565b61019a6103ae3660046117c9565b6107ed565b3480156103bf57600080fd5b5061015161025881565b3480156103d557600080fd5b5061019a6103e43660046117c9565b610ab0565b3480156103f557600080fd5b5061019a6104043660046117c9565b610afd565b34801561041557600080fd5b5061041e610d22565b60405161015b9190611916565b34801561043757600080fd5b5061019a6104463660046117a5565b610f08565b34801561045757600080fd5b50610151610466366004611965565b610f43565b34801561047757600080fd5b5061041e6104863660046117a5565b611345565b610493611508565b6000818152600260205260409020600881015460ff16156104f35760405162461bcd60e51b8152602060048201526015602482015274105d58dd1a5bdb88185b1c9958591e48195b991959605a1b60448201526064015b60405180910390fd5b60088101805460ff1916600117905560058101546001600160a01b03161561054f5760048082015460058301546001600160a01b03166000908152602092909252604082208054919290916105499084906119a7565b90915550505b5050565b61055b611535565b33600090815260046020526040902054806105ad5760405162461bcd60e51b81526020600482015260126024820152714e6f2070656e64696e672072657475726e7360701b60448201526064016104ea565b336000818152600460205260408082208290555190919083908381818185875af1925050503d80600081146105fe576040519150601f19603f3d011682016040523d82523d6000602084013e610603565b606091505b50509050806106485760405162461bcd60e51b815260206004820152601160248201527015da5d1a191c985dd85b0819985a5b1959607a1b60448201526064016104ea565b505061065360018055565b565b6003602052816000526040600020818154811061067157600080fd5b60009182526020909120600390910201805460018201546002909201546001600160a01b03909116935090915083565b606060036000838152602001908152602001600020805480602002602001604051908101604052809291908181526020016000905b8282101561072b576000848152602090819020604080516060810182526003860290920180546001600160a01b03168352600180820154848601526002909101549183019190915290835290920191016106d6565b505050509050919050565b61073e611508565b610653600061155f565b61075061171e565b506000908152600260208181526040928390208351610140810185528154815260018201546001600160a01b039081169382019390935292810154821693830193909352600383015460608301526004830154608083015260058301541660a0820152600682015460c0820152600782015460e082015260089091015460ff80821615156101008085019190915290910416151561012082015290565b6107f5611535565b6000818152600260205260408120805490910361084d5760405162461bcd60e51b8152602060048201526016602482015275105d58dd1a5bdb88191bd95cc81b9bdd08195e1a5cdd60521b60448201526064016104ea565b806007015442106108905760405162461bcd60e51b815260206004820152600d60248201526c105d58dd1a5bdb88195b991959609a1b60448201526064016104ea565b806004015434116108d15760405162461bcd60e51b815260206004820152600b60248201526a42696420746f6f206c6f7760a81b60448201526064016104ea565b80600401546000036109365780600301543410156109315760405162461bcd60e51b815260206004820152601860248201527f4269642062656c6f77207374617274696e67207072696365000000000000000060448201526064016104ea565b610994565b66038d7ea4c68000816004015461094d91906119a7565b3410156109945760405162461bcd60e51b815260206004820152601560248201527442696420696e6372656d656e7420746f6f206c6f7760581b60448201526064016104ea565b60058101546001600160a01b0316156109e15760048082015460058301546001600160a01b03166000908152602092909252604082208054919290916109db9084906119a7565b90915550505b3460048201819055600582018054336001600160a01b031991821681179092556000858152600360208181526040808420815160608101835287815280840189815242828501818152845460018181018755958a529887902093519890970290920180549098166001600160a01b039097169690961787559451908601559151600290940193909355805194855291840152909184917f51db8e23b3f4479b162fd48823b8402895442b8f6cfd94f66239391881ec7b6f91015b60405180910390a350610aad60018055565b50565b610ab8611508565b600a811115610af85760405162461bcd60e51b815260206004820152600c60248201526b08ccaca40e8dede40d0d2ced60a31b60448201526064016104ea565b600655565b610b05611535565b60008181526002602052604081208054909103610b5d5760405162461bcd60e51b8152602060048201526016602482015275105d58dd1a5bdb88191bd95cc81b9bdd08195e1a5cdd60521b60448201526064016104ea565b8060070154421015610ba95760405162461bcd60e51b8152602060048201526015602482015274105d58dd1a5bdb881b9bdd081e595d08195b991959605a1b60448201526064016104ea565b600881015460ff1615610bf65760405162461bcd60e51b8152602060048201526015602482015274105d58dd1a5bdb88185b1c9958591e48195b991959605a1b60448201526064016104ea565b60088101805460ff1916600117905560058101546001600160a01b031615610cda57610c21826115af565b600060646006548360040154610c3791906119ba565b610c4191906119d1565b90506000818360040154610c5591906119f3565b60028401546001600160a01b0316600090815260046020526040812080549293508392909190610c869084906119a7565b9091555082905060046000610ca36000546001600160a01b031690565b6001600160a01b03166001600160a01b031681526020019081526020016000206000828254610cd291906119a7565b909155505050505b600581015460048201546040519081526001600160a01b039091169083907fd2aa34a4fdbbc6dff6a3e56f46e0f3ae2a31d7785ff3487aa5c95c642acea50190602001610a9b565b6060600060015b6005548111610d895760008181526002602052604090206008015460ff16158015610d64575060008181526002602052604090206007015442105b15610d775781610d7381611a06565b9250505b80610d8181611a06565b915050610d29565b5060008167ffffffffffffffff811115610da557610da5611a1f565b604051908082528060200260200182016040528015610dde57816020015b610dcb61171e565b815260200190600190039081610dc35790505b509050600060015b6005548111610eff5760008181526002602052604090206008015460ff16158015610e21575060008181526002602052604090206007015442105b15610eed576000818152600260208181526040928390208351610140810185528154815260018201546001600160a01b039081169382019390935292810154821693830193909352600383015460608301526004830154608083015260058301541660a0820152600682015460c0820152600782015460e082015260089091015460ff8082161515610100808501919091529091041615156101208201528351849084908110610ed357610ed3611a35565b60200260200101819052508180610ee990611a06565b9250505b80610ef781611a06565b915050610de6565b50909392505050565b610f10611508565b6001600160a01b038116610f3a57604051631e4fbdf760e01b8152600060048201526024016104ea565b610aad8161155f565b60006001600160a01b038316610f935760405162461bcd60e51b8152602060048201526015602482015274496e76616c6964207661756c74206164647265737360581b60448201526064016104ea565b60008211610fe35760405162461bcd60e51b815260206004820152601a60248201527f5374617274696e67207072696365206d757374206265203e203000000000000060448201526064016104ea565b6000839050336001600160a01b0316816001600160a01b0316638da5cb5b6040518163ffffffff1660e01b8152600401602060405180830381865afa158015611030573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906110549190611a4b565b6001600160a01b03161461109c5760405162461bcd60e51b815260206004820152600f60248201526e2737ba103b30bab63a1037bbb732b960891b60448201526064016104ea565b6000816001600160a01b031663542796376040518163ffffffff1660e01b8152600401602060405180830381865afa1580156110dc573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906111009190611a68565b116111415760405162461bcd60e51b81526020600482015260116024820152705661756c7420686173206e6f204e46547360781b60448201526064016104ea565b6005805490600061115183611a06565b909155505060055491506000611169610258426119a7565b9050604051806101400160405280848152602001866001600160a01b03168152602001336001600160a01b031681526020018581526020016000815260200160006001600160a01b0316815260200142815260200182815260200160001515815260200160001515815250600260008581526020019081526020016000206000820151816000015560208201518160010160006101000a8154816001600160a01b0302191690836001600160a01b0316021790555060408201518160020160006101000a8154816001600160a01b0302191690836001600160a01b03160217905550606082015181600301556080820151816004015560a08201518160050160006101000a8154816001600160a01b0302191690836001600160a01b0316021790555060c0820151816006015560e082015181600701556101008201518160080160006101000a81548160ff0219169083151502179055506101208201518160080160016101000a81548160ff021916908315150217905550905050336001600160a01b0316856001600160a01b0316847f1e9fc4128626f087a2c46b8f819387ca9e130c81ced063176def67bc205b3b008785604051611334929190918252602082015260400190565b60405180910390a450505b92915050565b6060600060015b600554811161139a57600081815260026020819052604090912001546001600160a01b03808616911603611388578161138481611a06565b9250505b8061139281611a06565b91505061134c565b5060008167ffffffffffffffff8111156113b6576113b6611a1f565b6040519080825280602002602001820160405280156113ef57816020015b6113dc61171e565b8152602001906001900390816113d45790505b509050600060015b60055481116114fe57600081815260026020819052604090912001546001600160a01b038088169116036114ec576000818152600260208181526040928390208351610140810185528154815260018201546001600160a01b039081169382019390935292810154821693830193909352600383015460608301526004830154608083015260058301541660a0820152600682015460c0820152600782015460e082015260089091015460ff80821615156101008085019190915290910416151561012082015283518490849081106114d2576114d2611a35565b602002602001018190525081806114e890611a06565b9250505b806114f681611a06565b9150506113f7565b5090949350505050565b6000546001600160a01b031633146106535760405163118cdaa760e01b81523360048201526024016104ea565b60026001540361155857604051633ee5aeb560e01b815260040160405180910390fd5b6002600155565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b600081815260026020526040902060058101546001600160a01b03166116035760405162461bcd60e51b81526020600482015260096024820152682737903bb4b73732b960b91b60448201526064016104ea565b6008810154610100900460ff161561165d5760405162461bcd60e51b815260206004820152601960248201527f5661756c7420616c7265616479207472616e736665727265640000000000000060448201526064016104ea565b60088101805461ff0019166101001790556001810154600582015460405163d9fca76960e01b81526001600160a01b039182166004820152911690819063d9fca76990602401600060405180830381600087803b1580156116bd57600080fd5b505af11580156116d1573d6000803e3d6000fd5b505050600183015460058401546040516001600160a01b03928316935091169085907fb94c2b508c30ec59449050da688941db7850240a61f359e7f4cf51f60a0037c290600090a4505050565b6040518061014001604052806000815260200160006001600160a01b0316815260200160006001600160a01b03168152602001600081526020016000815260200160006001600160a01b0316815260200160008152602001600081526020016000151581526020016000151581525090565b6001600160a01b0381168114610aad57600080fd5b6000602082840312156117b757600080fd5b81356117c281611790565b9392505050565b6000602082840312156117db57600080fd5b5035919050565b600080604083850312156117f557600080fd5b50508035926020909101359150565b602080825282518282018190526000919060409081850190868401855b8281101561185957815180516001600160a01b0316855286810151878601528501518585015260609093019290850190600101611821565b5091979650505050505050565b80518252602081015161188460208401826001600160a01b03169052565b50604081015161189f60408401826001600160a01b03169052565b50606081015160608301526080810151608083015260a08101516118ce60a08401826001600160a01b03169052565b5060c081015160c083015260e081015160e0830152610100808201516118f78285018215159052565b5050610120908101511515910152565b610140810161133f8284611866565b6020808252825182820181905260009190848201906040850190845b8181101561195957611945838551611866565b928401926101409290920191600101611932565b50909695505050505050565b6000806040838503121561197857600080fd5b823561198381611790565b946020939093013593505050565b634e487b7160e01b600052601160045260246000fd5b8082018082111561133f5761133f611991565b808202811582820484141761133f5761133f611991565b6000826119ee57634e487b7160e01b600052601260045260246000fd5b500490565b8181038181111561133f5761133f611991565b600060018201611a1857611a18611991565b5060010190565b634e487b7160e01b600052604160045260246000fd5b634e487b7160e01b600052603260045260246000fd5b600060208284031215611a5d57600080fd5b81516117c281611790565b600060208284031215611a7a57600080fd5b505191905056fea2646970667358221220b19851f164b84a80a190e6024c5847652e5e5623e0b81bee978f3bc2626fb8ac64736f6c63430008140033",
+  "deployedBytecode": "0x60806040526004361061011f5760003560e01c80638c639a85116100a0578063b9a2de3a11610064578063b9a2de3a146103e9578063cf44b5d514610409578063f2fde38b1461042b578063f7e882981461044b578063ff3ad0b41461046b57600080fd5b80638c639a85146103625780638da5cb5b146103785780639979ef45146103a0578063a271e525146103b3578063aa0b5988146103c957600080fd5b80635f93de49116100e75780635f93de491461029357806370b4768e146102d8578063715018a61461030557806371943bce1461031a57806378bd79351461033557600080fd5b806326b387bb146101245780632ad71573146101645780632ae11ca81461017a5780633ccfd60b1461019c578063571a26a0146101b1575b600080fd5b34801561013057600080fd5b5061015161013f3660046117a5565b60046020526000908152604090205481565b6040519081526020015b60405180910390f35b34801561017057600080fd5b5061015160055481565b34801561018657600080fd5b5061019a6101953660046117c9565b61048b565b005b3480156101a857600080fd5b5061019a610553565b3480156101bd57600080fd5b506102316101cc3660046117c9565b600260208190526000918252604090912080546001820154928201546003830154600484015460058501546006860154600787015460089097015495976001600160a01b03908116979581169694959394921692909160ff808216916101009004168a565b604080519a8b526001600160a01b03998a1660208c0152978916978a019790975260608901959095526080880193909352941660a086015260c085019390935260e084019290925290151561010083015215156101208201526101400161015b565b34801561029f57600080fd5b506102b36102ae3660046117e2565b610655565b604080516001600160a01b03909416845260208401929092529082015260600161015b565b3480156102e457600080fd5b506102f86102f33660046117c9565b6106a1565b60405161015b9190611804565b34801561031157600080fd5b5061019a610736565b34801561032657600080fd5b5061015166038d7ea4c6800081565b34801561034157600080fd5b506103556103503660046117c9565b610748565b60405161015b9190611907565b34801561036e57600080fd5b5061015160065481565b34801561038457600080fd5b506000546040516001600160a01b03909116815260200161015b565b61019a6103ae3660046117c9565b6107ed565b3480156103bf57600080fd5b5061015161025881565b3480156103d557600080fd5b5061019a6103e43660046117c9565b610ab0565b3480156103f557600080fd5b5061019a6104043660046117c9565b610afd565b34801561041557600080fd5b5061041e610d22565b60405161015b9190611916565b34801561043757600080fd5b5061019a6104463660046117a5565b610f08565b34801561045757600080fd5b50610151610466366004611965565b610f43565b34801561047757600080fd5b5061041e6104863660046117a5565b611345565b610493611508565b6000818152600260205260409020600881015460ff16156104f35760405162461bcd60e51b8152602060048201526015602482015274105d58dd1a5bdb88185b1c9958591e48195b991959605a1b60448201526064015b60405180910390fd5b60088101805460ff1916600117905560058101546001600160a01b03161561054f5760048082015460058301546001600160a01b03166000908152602092909252604082208054919290916105499084906119a7565b90915550505b5050565b61055b611535565b33600090815260046020526040902054806105ad5760405162461bcd60e51b81526020600482015260126024820152714e6f2070656e64696e672072657475726e7360701b60448201526064016104ea565b336000818152600460205260408082208290555190919083908381818185875af1925050503d80600081146105fe576040519150601f19603f3d011682016040523d82523d6000602084013e610603565b606091505b50509050806106485760405162461bcd60e51b815260206004820152601160248201527015da5d1a191c985dd85b0819985a5b1959607a1b60448201526064016104ea565b505061065360018055565b565b6003602052816000526040600020818154811061067157600080fd5b60009182526020909120600390910201805460018201546002909201546001600160a01b03909116935090915083565b606060036000838152602001908152602001600020805480602002602001604051908101604052809291908181526020016000905b8282101561072b576000848152602090819020604080516060810182526003860290920180546001600160a01b03168352600180820154848601526002909101549183019190915290835290920191016106d6565b505050509050919050565b61073e611508565b610653600061155f565b61075061171e565b506000908152600260208181526040928390208351610140810185528154815260018201546001600160a01b039081169382019390935292810154821693830193909352600383015460608301526004830154608083015260058301541660a0820152600682015460c0820152600782015460e082015260089091015460ff80821615156101008085019190915290910416151561012082015290565b6107f5611535565b6000818152600260205260408120805490910361084d5760405162461bcd60e51b8152602060048201526016602482015275105d58dd1a5bdb88191bd95cc81b9bdd08195e1a5cdd60521b60448201526064016104ea565b806007015442106108905760405162461bcd60e51b815260206004820152600d60248201526c105d58dd1a5bdb88195b991959609a1b60448201526064016104ea565b806004015434116108d15760405162461bcd60e51b815260206004820152600b60248201526a42696420746f6f206c6f7760a81b60448201526064016104ea565b80600401546000036109365780600301543410156109315760405162461bcd60e51b815260206004820152601860248201527f4269642062656c6f77207374617274696e67207072696365000000000000000060448201526064016104ea565b610994565b66038d7ea4c68000816004015461094d91906119a7565b3410156109945760405162461bcd60e51b815260206004820152601560248201527442696420696e6372656d656e7420746f6f206c6f7760581b60448201526064016104ea565b60058101546001600160a01b0316156109e15760048082015460058301546001600160a01b03166000908152602092909252604082208054919290916109db9084906119a7565b90915550505b3460048201819055600582018054336001600160a01b031991821681179092556000858152600360208181526040808420815160608101835287815280840189815242828501818152845460018181018755958a529887902093519890970290920180549098166001600160a01b039097169690961787559451908601559151600290940193909355805194855291840152909184917f51db8e23b3f4479b162fd48823b8402895442b8f6cfd94f66239391881ec7b6f91015b60405180910390a350610aad60018055565b50565b610ab8611508565b600a811115610af85760405162461bcd60e51b815260206004820152600c60248201526b08ccaca40e8dede40d0d2ced60a31b60448201526064016104ea565b600655565b610b05611535565b60008181526002602052604081208054909103610b5d5760405162461bcd60e51b8152602060048201526016602482015275105d58dd1a5bdb88191bd95cc81b9bdd08195e1a5cdd60521b60448201526064016104ea565b8060070154421015610ba95760405162461bcd60e51b8152602060048201526015602482015274105d58dd1a5bdb881b9bdd081e595d08195b991959605a1b60448201526064016104ea565b600881015460ff1615610bf65760405162461bcd60e51b8152602060048201526015602482015274105d58dd1a5bdb88185b1c9958591e48195b991959605a1b60448201526064016104ea565b60088101805460ff1916600117905560058101546001600160a01b031615610cda57610c21826115af565b600060646006548360040154610c3791906119ba565b610c4191906119d1565b90506000818360040154610c5591906119f3565b60028401546001600160a01b0316600090815260046020526040812080549293508392909190610c869084906119a7565b9091555082905060046000610ca36000546001600160a01b031690565b6001600160a01b03166001600160a01b031681526020019081526020016000206000828254610cd291906119a7565b909155505050505b600581015460048201546040519081526001600160a01b039091169083907fd2aa34a4fdbbc6dff6a3e56f46e0f3ae2a31d7785ff3487aa5c95c642acea50190602001610a9b565b6060600060015b6005548111610d895760008181526002602052604090206008015460ff16158015610d64575060008181526002602052604090206007015442105b15610d775781610d7381611a06565b9250505b80610d8181611a06565b915050610d29565b5060008167ffffffffffffffff811115610da557610da5611a1f565b604051908082528060200260200182016040528015610dde57816020015b610dcb61171e565b815260200190600190039081610dc35790505b509050600060015b6005548111610eff5760008181526002602052604090206008015460ff16158015610e21575060008181526002602052604090206007015442105b15610eed576000818152600260208181526040928390208351610140810185528154815260018201546001600160a01b039081169382019390935292810154821693830193909352600383015460608301526004830154608083015260058301541660a0820152600682015460c0820152600782015460e082015260089091015460ff8082161515610100808501919091529091041615156101208201528351849084908110610ed357610ed3611a35565b60200260200101819052508180610ee990611a06565b9250505b80610ef781611a06565b915050610de6565b50909392505050565b610f10611508565b6001600160a01b038116610f3a57604051631e4fbdf760e01b8152600060048201526024016104ea565b610aad8161155f565b60006001600160a01b038316610f935760405162461bcd60e51b8152602060048201526015602482015274496e76616c6964207661756c74206164647265737360581b60448201526064016104ea565b60008211610fe35760405162461bcd60e51b815260206004820152601a60248201527f5374617274696e67207072696365206d757374206265203e203000000000000060448201526064016104ea565b6000839050336001600160a01b0316816001600160a01b0316638da5cb5b6040518163ffffffff1660e01b8152600401602060405180830381865afa158015611030573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906110549190611a4b565b6001600160a01b03161461109c5760405162461bcd60e51b815260206004820152600f60248201526e2737ba103b30bab63a1037bbb732b960891b60448201526064016104ea565b6000816001600160a01b031663542796376040518163ffffffff1660e01b8152600401602060405180830381865afa1580156110dc573d6000803e3d6000fd5b505050506040513d601f19601f820116820180604052508101906111009190611a68565b116111415760405162461bcd60e51b81526020600482015260116024820152705661756c7420686173206e6f204e46547360781b60448201526064016104ea565b6005805490600061115183611a06565b909155505060055491506000611169610258426119a7565b9050604051806101400160405280848152602001866001600160a01b03168152602001336001600160a01b031681526020018581526020016000815260200160006001600160a01b0316815260200142815260200182815260200160001515815260200160001515815250600260008581526020019081526020016000206000820151816000015560208201518160010160006101000a8154816001600160a01b0302191690836001600160a01b0316021790555060408201518160020160006101000a8154816001600160a01b0302191690836001600160a01b03160217905550606082015181600301556080820151816004015560a08201518160050160006101000a8154816001600160a01b0302191690836001600160a01b0316021790555060c0820151816006015560e082015181600701556101008201518160080160006101000a81548160ff0219169083151502179055506101208201518160080160016101000a81548160ff021916908315150217905550905050336001600160a01b0316856001600160a01b0316847f1e9fc4128626f087a2c46b8f819387ca9e130c81ced063176def67bc205b3b008785604051611334929190918252602082015260400190565b60405180910390a450505b92915050565b6060600060015b600554811161139a57600081815260026020819052604090912001546001600160a01b03808616911603611388578161138481611a06565b9250505b8061139281611a06565b91505061134c565b5060008167ffffffffffffffff8111156113b6576113b6611a1f565b6040519080825280602002602001820160405280156113ef57816020015b6113dc61171e565b8152602001906001900390816113d45790505b509050600060015b60055481116114fe57600081815260026020819052604090912001546001600160a01b038088169116036114ec576000818152600260208181526040928390208351610140810185528154815260018201546001600160a01b039081169382019390935292810154821693830193909352600383015460608301526004830154608083015260058301541660a0820152600682015460c0820152600782015460e082015260089091015460ff80821615156101008085019190915290910416151561012082015283518490849081106114d2576114d2611a35565b602002602001018190525081806114e890611a06565b9250505b806114f681611a06565b9150506113f7565b5090949350505050565b6000546001600160a01b031633146106535760405163118cdaa760e01b81523360048201526024016104ea565b60026001540361155857604051633ee5aeb560e01b815260040160405180910390fd5b6002600155565b600080546001600160a01b038381166001600160a01b0319831681178455604051919092169283917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e09190a35050565b600081815260026020526040902060058101546001600160a01b03166116035760405162461bcd60e51b81526020600482015260096024820152682737903bb4b73732b960b91b60448201526064016104ea565b6008810154610100900460ff161561165d5760405162461bcd60e51b815260206004820152601960248201527f5661756c7420616c7265616479207472616e736665727265640000000000000060448201526064016104ea565b60088101805461ff0019166101001790556001810154600582015460405163d9fca76960e01b81526001600160a01b039182166004820152911690819063d9fca76990602401600060405180830381600087803b1580156116bd57600080fd5b505af11580156116d1573d6000803e3d6000fd5b505050600183015460058401546040516001600160a01b03928316935091169085907fb94c2b508c30ec59449050da688941db7850240a61f359e7f4cf51f60a0037c290600090a4505050565b6040518061014001604052806000815260200160006001600160a01b0316815260200160006001600160a01b03168152602001600081526020016000815260200160006001600160a01b0316815260200160008152602001600081526020016000151581526020016000151581525090565b6001600160a01b0381168114610aad57600080fd5b6000602082840312156117b757600080fd5b81356117c281611790565b9392505050565b6000602082840312156117db57600080fd5b5035919050565b600080604083850312156117f557600080fd5b50508035926020909101359150565b602080825282518282018190526000919060409081850190868401855b8281101561185957815180516001600160a01b0316855286810151878601528501518585015260609093019290850190600101611821565b5091979650505050505050565b80518252602081015161188460208401826001600160a01b03169052565b50604081015161189f60408401826001600160a01b03169052565b50606081015160608301526080810151608083015260a08101516118ce60a08401826001600160a01b03169052565b5060c081015160c083015260e081015160e0830152610100808201516118f78285018215159052565b5050610120908101511515910152565b610140810161133f8284611866565b6020808252825182820181905260009190848201906040850190845b8181101561195957611945838551611866565b928401926101409290920191600101611932565b50909695505050505050565b6000806040838503121561197857600080fd5b823561198381611790565b946020939093013593505050565b634e487b7160e01b600052601160045260246000fd5b8082018082111561133f5761133f611991565b808202811582820484141761133f5761133f611991565b6000826119ee57634e487b7160e01b600052601260045260246000fd5b500490565b8181038181111561133f5761133f611991565b600060018201611a1857611a18611991565b5060010190565b634e487b7160e01b600052604160045260246000fd5b634e487b7160e01b600052603260045260246000fd5b600060208284031215611a5d57600080fd5b81516117c281611790565b600060208284031215611a7a57600080fd5b505191905056fea2646970667358221220b19851f164b84a80a190e6024c5847652e5e5623e0b81bee978f3bc2626fb8ac64736f6c63430008140033",
+  "devdoc": {
+    "details": "10 dakikalık açık artırma sistemi",
+    "errors": {
+      "OwnableInvalidOwner(address)": [
+        {
+          "details": "The owner is not a valid owner account. (eg. `address(0)`)"
+        }
+      ],
+      "OwnableUnauthorizedAccount(address)": [
+        {
+          "details": "The caller account is not authorized to perform an operation."
+        }
+      ],
+      "ReentrancyGuardReentrantCall()": [
+        {
+          "details": "Unauthorized reentrant call."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {
+      "createAuction(address,uint256)": {
+        "details": "Yeni auction başlat"
+      },
+      "emergencyCancelAuction(uint256)": {
+        "details": "Emergency: Auction'ı iptal et (sadece owner)"
+      },
+      "endAuction(uint256)": {
+        "details": "Auction'ı sonlandır"
+      },
+      "getActiveAuctions()": {
+        "details": "Aktif auction'ları getir"
+      },
+      "getAuction(uint256)": {
+        "details": "Auction bilgilerini getir"
+      },
+      "getAuctionBids(uint256)": {
+        "details": "Auction'daki tüm teklifleri getir"
+      },
+      "getUserAuctions(address)": {
+        "details": "Kullanıcının auction'larını getir"
+      },
+      "owner()": {
+        "details": "Returns the address of the current owner."
+      },
+      "placeBid(uint256)": {
+        "details": "Auction'a teklif ver"
+      },
+      "renounceOwnership()": {
+        "details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby disabling any functionality that is only available to the owner."
+      },
+      "transferOwnership(address)": {
+        "details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+      },
+      "updatePlatformFee(uint256)": {
+        "details": "Platform ücreti oranını güncelle (sadece owner)"
+      },
+      "withdraw()": {
+        "details": "Bekleyen ödemeni çek"
+      }
+    },
+    "title": "VaultAuction",
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 8,
+        "contract": "contracts/VaultAuction.sol:VaultAuction",
+        "label": "_owner",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_address"
+      },
+      {
+        "astId": 1497,
+        "contract": "contracts/VaultAuction.sol:VaultAuction",
+        "label": "_status",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 3884,
+        "contract": "contracts/VaultAuction.sol:VaultAuction",
+        "label": "auctions",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_mapping(t_uint256,t_struct(Auction)3872_storage)"
+      },
+      {
+        "astId": 3890,
+        "contract": "contracts/VaultAuction.sol:VaultAuction",
+        "label": "auctionBids",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_mapping(t_uint256,t_array(t_struct(Bid)3879_storage)dyn_storage)"
+      },
+      {
+        "astId": 3894,
+        "contract": "contracts/VaultAuction.sol:VaultAuction",
+        "label": "pendingReturns",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_mapping(t_address,t_uint256)"
+      },
+      {
+        "astId": 3896,
+        "contract": "contracts/VaultAuction.sol:VaultAuction",
+        "label": "auctionCount",
+        "offset": 0,
+        "slot": "5",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 3905,
+        "contract": "contracts/VaultAuction.sol:VaultAuction",
+        "label": "platformFeePercent",
+        "offset": 0,
+        "slot": "6",
+        "type": "t_uint256"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_array(t_struct(Bid)3879_storage)dyn_storage": {
+        "base": "t_struct(Bid)3879_storage",
+        "encoding": "dynamic_array",
+        "label": "struct VaultAuction.Bid[]",
+        "numberOfBytes": "32"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_mapping(t_address,t_uint256)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => uint256)",
+        "numberOfBytes": "32",
+        "value": "t_uint256"
+      },
+      "t_mapping(t_uint256,t_array(t_struct(Bid)3879_storage)dyn_storage)": {
+        "encoding": "mapping",
+        "key": "t_uint256",
+        "label": "mapping(uint256 => struct VaultAuction.Bid[])",
+        "numberOfBytes": "32",
+        "value": "t_array(t_struct(Bid)3879_storage)dyn_storage"
+      },
+      "t_mapping(t_uint256,t_struct(Auction)3872_storage)": {
+        "encoding": "mapping",
+        "key": "t_uint256",
+        "label": "mapping(uint256 => struct VaultAuction.Auction)",
+        "numberOfBytes": "32",
+        "value": "t_struct(Auction)3872_storage"
+      },
+      "t_struct(Auction)3872_storage": {
+        "encoding": "inplace",
+        "label": "struct VaultAuction.Auction",
+        "members": [
+          {
+            "astId": 3853,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "auctionId",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 3855,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "vaultAddress",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_address"
+          },
+          {
+            "astId": 3857,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "creator",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_address"
+          },
+          {
+            "astId": 3859,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "startingPrice",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 3861,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "currentBid",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 3863,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "currentBidder",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_address"
+          },
+          {
+            "astId": 3865,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "startTime",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 3867,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "endTime",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 3869,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "ended",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_bool"
+          },
+          {
+            "astId": 3871,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "vaultTransferred",
+            "offset": 1,
+            "slot": "8",
+            "type": "t_bool"
+          }
+        ],
+        "numberOfBytes": "288"
+      },
+      "t_struct(Bid)3879_storage": {
+        "encoding": "inplace",
+        "label": "struct VaultAuction.Bid",
+        "members": [
+          {
+            "astId": 3874,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "bidder",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_address"
+          },
+          {
+            "astId": 3876,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "amount",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 3878,
+            "contract": "contracts/VaultAuction.sol:VaultAuction",
+            "label": "timestamp",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_uint256"
+          }
+        ],
+        "numberOfBytes": "96"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      }
+    }
+  }
+}

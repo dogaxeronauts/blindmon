@@ -3,12 +3,11 @@ import { DeployFunction } from "hardhat-deploy/types";
 import { Contract } from "ethers";
 
 /**
- * Deploys a contract named "YourContract" using the deployer account and
- * constructor arguments set to the deployer address
+ * Deploys all contracts in the correct order with proper dependencies
  *
  * @param hre HardhatRuntimeEnvironment object.
  */
-const deployYourContract: DeployFunction = async function (hre: HardhatRuntimeEnvironment) {
+const deployAllContracts: DeployFunction = async function (hre: HardhatRuntimeEnvironment) {
   /*
     On localhost, the deployer account is the one that comes with Hardhat, which is already funded.
 
@@ -22,23 +21,85 @@ const deployYourContract: DeployFunction = async function (hre: HardhatRuntimeEn
   const { deployer } = await hre.getNamedAccounts();
   const { deploy } = hre.deployments;
 
-  await deploy("YourContract", {
+  console.log("🚀 Starting deployment of all contracts...");
+
+  // 1. Deploy TestNFT (no dependencies)
+  console.log("📦 Deploying TestNFT...");
+  await deploy("TestNFT", {
     from: deployer,
-    // Contract constructor arguments
-    args: [deployer],
+    args: [],
     log: true,
-    // autoMine: can be passed to the deploy function to make the deployment process faster on local networks by
-    // automatically mining the contract deployment transaction. There is no effect on live networks.
     autoMine: true,
   });
+  const testNFT = await hre.ethers.getContract<Contract>("TestNFT", deployer);
+  console.log("✅ TestNFT deployed at:", await testNFT.getAddress());
 
-  // Get the deployed contract to interact with it after deploying.
-  const yourContract = await hre.ethers.getContract<Contract>("YourContract", deployer);
-  console.log("👋 Initial greeting:", await yourContract.greeting());
+  // 2. Deploy VRFLottery (no dependencies)
+  console.log("📦 Deploying VRFLottery...");
+  await deploy("VRFLottery", {
+    from: deployer,
+    args: [],
+    log: true,
+    autoMine: true,
+  });
+  const vrfLottery = await hre.ethers.getContract<Contract>("VRFLottery", deployer);
+  console.log("✅ VRFLottery deployed at:", await vrfLottery.getAddress());
+
+  // 3. Deploy VaultAuction (no dependencies)
+  console.log("📦 Deploying VaultAuction...");
+  await deploy("VaultAuction", {
+    from: deployer,
+    args: [],
+    log: true,
+    autoMine: true,
+  });
+  const vaultAuction = await hre.ethers.getContract<Contract>("VaultAuction", deployer);
+  console.log("✅ VaultAuction deployed at:", await vaultAuction.getAddress());
+
+  // 4. Deploy NFTVault (no dependencies)
+  console.log("📦 Deploying NFTVault...");
+  await deploy("NFTVault", {
+    from: deployer,
+    args: [],
+    log: true,
+    autoMine: true,
+  });
+  const nftVault = await hre.ethers.getContract<Contract>("NFTVault", deployer);
+  console.log("✅ NFTVault deployed at:", await nftVault.getAddress());
+
+  // 5. Deploy NFTVaultFactory (depends on VaultAuction and VRFLottery)
+  console.log("📦 Deploying NFTVaultFactory...");
+  await deploy("NFTVaultFactory", {
+    from: deployer,
+    args: [await vaultAuction.getAddress(), await vrfLottery.getAddress()],
+    log: true,
+    autoMine: true,
+  });
+  const nftVaultFactory = await hre.ethers.getContract<Contract>("NFTVaultFactory", deployer);
+  console.log("✅ NFTVaultFactory deployed at:", await nftVaultFactory.getAddress());
+
+  // Setup authorizations and configurations
+  console.log("⚙️ Setting up contract authorizations...");
+  
+  // Authorize VaultAuction in VRFLottery
+  console.log("� Authorizing VaultAuction in VRFLottery...");
+  await vrfLottery.authorizeContract(await vaultAuction.getAddress());
+  
+  // Authorize YourContract in VRFLottery
+  console.log("🔐 Authorizing NFTVaultFactory in VRFLottery...");
+  await vrfLottery.authorizeContract(await nftVaultFactory.getAddress());
+
+  console.log("🎉 All contracts deployed successfully!");
+  console.log("📋 Contract Addresses:");
+  console.log("├── TestNFT:", await testNFT.getAddress());
+  console.log("├── VRFLottery:", await vrfLottery.getAddress());
+  console.log("├── VaultAuction:", await vaultAuction.getAddress());
+  console.log("├── NFTVault:", await nftVault.getAddress());
+  console.log("└── NFTVaultFactory:", await nftVaultFactory.getAddress());
 };
 
-export default deployYourContract;
+export default deployAllContracts;
 
 // Tags are useful if you have multiple deploy files and only want to run one of them.
-// e.g. yarn deploy --tags YourContract
-deployYourContract.tags = ["YourContract"];
+// e.g. yarn deploy --tags AllContracts
+deployAllContracts.tags = ["AllContracts", "TestNFT", "VRFLottery", "VaultAuction", "NFTVault", "NFTVaultFactory"];

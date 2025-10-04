@@ -1,78 +1,139 @@
-//SPDX-License-Identifier: MIT
-pragma solidity >=0.8.0 <0.9.0;
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
 
-// Useful for debugging. Remove when deploying to a live network.
-import "hardhat/console.sol";
-
-// Use openzeppelin to inherit battle-tested implementations (ERC20, ERC721, etc)
-// import "@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+import "./NFTVault.sol";
+import "./VaultAuction.sol";
+import "./VRFLottery.sol";
 
 /**
- * A smart contract that allows changing a state variable of the contract and tracking the changes
- * It also allows the owner to withdraw the Ether in the contract
- * @author BuidlGuidl
+ * @title NFTVaultFactory
+ * @dev Kullanıcıların kendi NFT kasalarını oluşturmalarını sağlar.
+ * Her kasa bağımsız bir kontrat olarak deploy edilir ve auction + lottery sistemi ile çalışır.
  */
-contract YourContract {
-    // State Variables
-    address public immutable owner;
-    string public greeting = "Building Unstoppable Apps!!!";
-    bool public premium = false;
-    uint256 public totalCounter = 0;
-    mapping(address => uint) public userGreetingCounter;
-
-    // Events: a way to emit log statements from smart contract that can be listened to by external parties
-    event GreetingChange(address indexed greetingSetter, string newGreeting, bool premium, uint256 value);
-
-    // Constructor: Called once on contract deployment
-    // Check packages/hardhat/deploy/00_deploy_your_contract.ts
-    constructor(address _owner) {
-        owner = _owner;
+contract NFTVaultFactory is Ownable {
+    // Vault bilgisi
+    struct VaultInfo {
+        uint256 id;
+        address vaultAddress;
+        address creator;
+        bool active;
+        uint256 auctionId; // Bu vault için auction ID
     }
 
-    // Modifier: used to define a set of rules that must be met before or after a function is executed
-    // Check the withdraw() function
-    modifier isOwner() {
-        // msg.sender: predefined variable that represents address of the account that called the current function
-        require(msg.sender == owner, "Not the Owner");
-        _;
+    // vaultId => VaultInfo
+    mapping(uint256 => VaultInfo) public vaults;
+    // creator => vaultId[]
+    mapping(address => uint256[]) public userVaults;
+
+    uint256 public vaultCount;
+    
+    // Contract addresses
+    address public auctionContract;
+    address public lotteryContract;
+
+    event VaultCreated(
+        uint256 indexed vaultId,
+        address indexed vaultAddress,
+        address indexed creator
+    );
+
+    event VaultDeactivated(uint256 indexed vaultId, address indexed creator);
+
+    constructor(address _auctionContract, address _lotteryContract) Ownable(msg.sender) {
+        require(_auctionContract != address(0), "Invalid auction contract");
+        require(_lotteryContract != address(0), "Invalid lottery contract");
+        auctionContract = _auctionContract;
+        lotteryContract = _lotteryContract;
     }
 
     /**
-     * Function that allows anyone to change the state variable "greeting" of the contract and increase the counters
-     *
-     * @param _newGreeting (string memory) - new greeting to save on the contract
+     * @dev Yeni kasa oluşturur. Her kullanıcı istediği kadar kasa oluşturabilir.
      */
-    function setGreeting(string memory _newGreeting) public payable {
-        // Print data to the hardhat chain console. Remove when deploying to a live network.
-        console.log("Setting new greeting '%s' from %s", _newGreeting, msg.sender);
+    function createVault() external returns (address newVault) {
+        vaultCount++;
 
-        // Change state variables
-        greeting = _newGreeting;
-        totalCounter += 1;
-        userGreetingCounter[msg.sender] += 1;
+        // Yeni NFTVault kontratını deploy et
+        NFTVault vault = new NFTVault();
+        vault.initialize(vaultCount, msg.sender, auctionContract, lotteryContract);
 
-        // msg.value: built-in global variable that represents the amount of ether sent with the transaction
-        if (msg.value > 0) {
-            premium = true;
-        } else {
-            premium = false;
+        // Bilgileri kaydet
+        vaults[vaultCount] = VaultInfo({
+            id: vaultCount,
+            vaultAddress: address(vault),
+            creator: msg.sender,
+            active: true,
+            auctionId: 0 // Auction henüz başlatılmadı
+        });
+
+        userVaults[msg.sender].push(vaultCount);
+
+        emit VaultCreated(vaultCount, address(vault), msg.sender);
+        return address(vault);
+    }
+
+    /**
+     * @dev Vault için auction başlat
+     */
+    function startAuction(uint256 _vaultId, uint256 _startingPrice) external returns (uint256 auctionId) {
+        VaultInfo storage vault = vaults[_vaultId];
+        require(vault.creator == msg.sender, "Not vault creator");
+        require(vault.active, "Vault not active");
+        require(vault.auctionId == 0, "Auction already started");
+
+        // Vault'ta NFT olduğunu kontrol et
+        NFTVault vaultContract = NFTVault(vault.vaultAddress);
+        require(vaultContract.getNFTCount() > 0, "No NFTs in vault");
+
+        // Auction başlat
+        VaultAuction auction = VaultAuction(auctionContract);
+        auctionId = auction.createAuction(vault.vaultAddress, _startingPrice);
+        
+        vault.auctionId = auctionId;
+        
+        return auctionId;
+    }
+
+    /**
+     * @dev Bir kullanıcının sahip olduğu tüm kasaları döner.
+     */
+    function getVaultsByUser(address user) external view returns (VaultInfo[] memory) {
+        uint256[] memory ids = userVaults[user];
+        VaultInfo[] memory result = new VaultInfo[](ids.length);
+
+        for (uint256 i = 0; i < ids.length; i++) {
+            result[i] = vaults[ids[i]];
         }
 
-        // emit: keyword used to trigger an event
-        emit GreetingChange(msg.sender, _newGreeting, msg.value > 0, msg.value);
+        return result;
     }
 
     /**
-     * Function that allows the owner to withdraw all the Ether in the contract
-     * The function can only be called by the owner of the contract as defined by the isOwner modifier
+     * @dev Auction ve Lottery kontrat adreslerini günceller (sadece owner).
      */
-    function withdraw() public isOwner {
-        (bool success, ) = owner.call{ value: address(this).balance }("");
-        require(success, "Failed to send Ether");
+    function updateContracts(address _auctionContract, address _lotteryContract) external onlyOwner {
+        require(_auctionContract != address(0), "Invalid auction address");
+        require(_lotteryContract != address(0), "Invalid lottery address");
+        auctionContract = _auctionContract;
+        lotteryContract = _lotteryContract;
     }
 
     /**
-     * Function that allows the contract to receive ETH
+     * @dev Kasa’yı devre dışı bırakır (örneğin dolandırıcılık tespiti, acil durum vs.)
      */
-    receive() external payable {}
+    function deactivateVault(uint256 _vaultId) external onlyOwner {
+        VaultInfo storage v = vaults[_vaultId];
+        require(v.active, "Vault already inactive");
+        v.active = false;
+        emit VaultDeactivated(_vaultId, v.creator);
+    }
+
+    /**
+     * @dev Aktif kasa sayısını döner.
+     */
+    function getActiveVaultCount() external view returns (uint256 count) {
+        for (uint256 i = 1; i <= vaultCount; i++) {
+            if (vaults[i].active) count++;
+        }
+    }
 }

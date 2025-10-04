@@ -37,7 +37,7 @@ const config: HardhatUserConfig = {
       },
     ],
   },
-  defaultNetwork: "localhost",
+  defaultNetwork: "monadTestnet",
   namedAccounts: {
     deployer: {
       // By default, it will take the first Hardhat account as the deployer
@@ -124,6 +124,17 @@ const config: HardhatUserConfig = {
     celoSepolia: {
       url: "https://forno.celo-sepolia.celo-testnet.org/",
       accounts: [deployerPrivateKey],
+    },
+    monadTestnet: {
+      url: "https://testnet-rpc.monad.xyz/",
+      accounts: [deployerPrivateKey],
+      chainId: 10143,
+      gasPrice: "auto",
+      gas: "auto",
+      timeout: 120000,
+      httpHeaders: {
+        "User-Agent": "hardhat"
+      }
     },
   },
   // Configuration for harhdat-verify plugin
